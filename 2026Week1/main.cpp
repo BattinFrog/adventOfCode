@@ -15,7 +15,7 @@ int main(){
     // Use a while loop together with the getline() function to read the file line by line
     while(getline(inputFile, line)) 
     {
-        instanceArray[stoi(line)]++;
+        instanceArray[stoi(line)]++; //add 1 to the corresponding number
     }
 
     inputFile.close(); 
@@ -24,27 +24,41 @@ int main(){
     int num2 = 0;
     int num3 = 0;
 
+    //find most instance
     for(int i=0;i<arraySize;i++)
     {
         int current = instanceArray[i];
         if(current > instanceArray[num1])
         {
-            current = instanceArray[num1];
             num1 = i;
         }
-        if(current > instanceArray[num2])
+    }
+
+    //second most
+    for(int i=0;i<arraySize;i++)
+    {
+        int current = instanceArray[i];
+
+        if(current > instanceArray[num2] && i != num1)
         {
-            current = instanceArray[num2];
             num2 = i;
         }
-        if(current > instanceArray[num3])
+    }
+
+    //third most
+    for(int i=0;i<arraySize;i++)
+    {
+        int current = instanceArray[i];
+
+        if(current > instanceArray[num3] && i != num1 && i != num2)
         {
             num3 = i;
         }
     }
-    cout << num1;
-    cout << num2;
-    cout << num3;
+
+    cout << num1 << endl;
+    cout << num2 << endl;
+    cout << num3 << endl;
     cout << num1 * num2 * num3;
     return 0;
 }
