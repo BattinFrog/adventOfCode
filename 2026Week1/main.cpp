@@ -9,8 +9,12 @@ int main(){
     ifstream inputFile("C:\\Users\\batti\\C++\\adventOfCode\\2026Week1\\input.txt");
 
     int arraySize = 1000;
-
     int* instanceArray = new int[arraySize];
+
+    for(int i=0;i<arraySize;i++)
+    {
+        instanceArray[i] =0;
+    }
 
     // Use a while loop together with the getline() function to read the file line by line
     while(getline(inputFile, line)) 
@@ -24,11 +28,13 @@ int main(){
     int num2 = 0;
     int num3 = 0;
 
+    instanceArray[0] = 100;
+
     //find most instance
     for(int i=0;i<arraySize;i++)
     {
         int current = instanceArray[i];
-        if(current > instanceArray[num1])
+        if(current < instanceArray[num1] && current != 0)
         {
             num1 = i;
         }
@@ -39,7 +45,7 @@ int main(){
     {
         int current = instanceArray[i];
 
-        if(current > instanceArray[num2] && i != num1)
+        if(current < instanceArray[num2] && i != num1 && current != 0)
         {
             num2 = i;
         }
@@ -50,7 +56,7 @@ int main(){
     {
         int current = instanceArray[i];
 
-        if(current > instanceArray[num3] && i != num1 && i != num2)
+        if(current < instanceArray[num3] && i != num1 && i != num2 && current != 0)
         {
             num3 = i;
         }
