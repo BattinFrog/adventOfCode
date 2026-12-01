@@ -5,16 +5,18 @@ using namespace std;
 
 int main(){
 
-    string myText;
-
-    ifstream MyReadFile("input.txt");
-
+    string line;
+    ifstream inputFile("C:\\Users\\batti\\C++\\adventOfCode\\2026Week1\\input.txt");
     // Use a while loop together with the getline() function to read the file line by line
-    while (getline(MyReadFile, myText)) 
+
+
+    while(getline(inputFile, line)) 
     {
-        cout << myText;
+        stoi(line);
     }
 
-    MyReadFile.close(); 
+    inputFile.close(); 
+
+    cout << "ran";
     return 0;
 }
