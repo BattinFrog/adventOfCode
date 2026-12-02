@@ -6,7 +6,7 @@ using namespace std;
 int main(){
 
     string line;
-    ifstream inputFile("C:\\Users\\batti\\C++\\adventOfCode\\2026Week1\\input.txt");
+    ifstream inputFile("C:\\Users\\batti\\C++\\adventOfCode\\2026Day1\\input.txt");
 
     int arraySize = 1000;
     int* instanceArray = new int[arraySize];
