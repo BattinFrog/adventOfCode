@@ -21,7 +21,6 @@ int main(){
         {'v',6},
     };
    
-
     int current = 1;
     int totalDist = 0;
 

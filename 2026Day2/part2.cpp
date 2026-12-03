@@ -34,9 +34,6 @@ int main(){
         colour, will only be a jump of 5 (or 4 in the case of green to orange)
     
     */ 
-
-   
-
     int current = 0;
     int totalDist = 0;
 
