@@ -45,19 +45,41 @@ static vector<char> getNumChars(string barcode)
 
 static int decode(string barcode)
 {
-    vector<char> allChars = getNumChars(barcode);
-    int numChars = allChars.size();
-    vector<char> startPerm = allChars;
+    int size = barcode.length();
+    vector<int> allModulos;
 
-    for(int attemptLength = numChars;attemptLength<barcode.length()-1;attemptLength++)
+    for(int modulo = 1;modulo < size;modulo++)
     {
-        if(attemptLength==1)
+        bool isCorrect = true;
+        for(int start = 0;start < modulo;start++)
         {
-            if(canBeOneChar(barcode))
+            char currentChar = ' ';
+            bool canChange = true;
+
+            for(int i=start;i < size;i += modulo)
             {
-                return 1;
-            };
+                char lookingAt = barcode[i];
+                if(lookingAt != '?' && canChange == true)
+                {
+                    currentChar = lookingAt;
+                    canChange = false;
+                }
+                if(lookingAt != '?' && lookingAt != currentChar)
+                {
+                    isCorrect = false;
+                    break;
+                }         
+            }
+            if(!isCorrect)
+            {
+                break;
+            }
         }
+        if(isCorrect)
+        {
+            return modulo;
+        }
+    }
 
     return barcode.length();
 }
