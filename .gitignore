@@ -67,4 +67,6 @@ vcpkg_installed/
 Testing/
 .cache/
 
-*.txt
+**/input.txt
+*/input.txt
+
