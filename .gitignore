@@ -37,6 +37,7 @@
 *.exe
 *.out
 *.app
+*.txt
 
 # Build directories
 [Bb]uild/
